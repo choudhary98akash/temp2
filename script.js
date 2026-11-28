@@ -54,11 +54,26 @@
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
   $$('#primaryNav a').forEach((link) => link.addEventListener('click', closeNav));
+
+  const navMore = $('#navMore');
+  const navMoreBtn = navMore?.querySelector('.nav__more-btn');
+  function closeMore() {
+    navMore?.classList.remove('is-open');
+    navMoreBtn?.setAttribute('aria-expanded', 'false');
+  }
+  navMoreBtn?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const open = !navMore.classList.contains('is-open');
+    navMore.classList.toggle('is-open', open);
+    navMoreBtn.setAttribute('aria-expanded', String(open));
+  });
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeNav();
+    if (event.key === 'Escape') { closeNav(); closeMore(); }
   });
   document.addEventListener('click', (event) => {
     if (nav?.classList.contains('is-open') && !nav.contains(event.target) && !navToggle?.contains(event.target)) closeNav();
+    if (navMore && !navMore.contains(event.target)) closeMore();
   });
 
   function onScroll() {
@@ -229,7 +244,8 @@
   $('#donateForm')?.addEventListener('submit', (event) => {
     event.preventDefault();
     const fields = [$('#donorName'), $('#donorEmail')];
-    if (!fields.every(validateField)) { showToast('Please check the highlighted fields.'); return; }
+    const results = fields.map(validateField);
+    if (!results.every(Boolean)) { showToast('Please check the highlighted fields.'); return; }
     const value = Number(customAmount.value) || selectedAmount;
     if (!value || value < 100) { customAmount.closest('.custom-amount')?.classList.add('is-invalid'); showToast('Please enter an amount of at least ₹100.'); return; }
     openConfirm('Thank you for caring!', `Your ${frequency === 'monthly' ? 'monthly ' : ''}₹${new Intl.NumberFormat('en-IN').format(value)} pledge is noted. Connect a payment provider to accept gifts.`);
@@ -241,8 +257,8 @@
   reportForm?.addEventListener('submit', (event) => {
     event.preventDefault();
     const fields = $$('input[required], select[required]', reportForm);
-    const valid = fields.every(validateField);
-    if (!valid) { showToast('Please complete the highlighted fields.'); return; }
+    const results = fields.map(validateField);
+    if (!results.every(Boolean)) { showToast('Please complete the highlighted fields.'); return; }
     openConfirm('Report received', 'Our rescue coordinator will call you shortly. If the animal is in immediate danger, please call the helpline now.');
     reportForm.reset();
     $$('.is-invalid', reportForm).forEach((el) => el.classList.remove('is-invalid'));
@@ -258,6 +274,69 @@
     input.value = '';
     input.closest('.field')?.classList.remove('is-invalid');
   });
+
+  /* ---------- Rescue report / volunteer / contact forms ---------- */
+  const simpleForms = [
+    ['#volunteerForm', 'Thanks for stepping forward', 'Our volunteer coordinator will email you with the next orientation session.'],
+    ['#contactForm', 'Message received', 'Thanks for writing. A real person will reply within one working day.'],
+  ];
+  simpleForms.forEach(([selector, title, text]) => {
+    const form = $(selector);
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = $$('input[required], select[required], textarea[required]', form);
+      const results = fields.map(validateField);
+      if (!results.every(Boolean)) { showToast('Please complete the highlighted fields.'); return; }
+      openConfirm(title, text);
+      form.reset();
+      $$('.is-invalid', form).forEach((el) => el.classList.remove('is-invalid'));
+    });
+  });
+
+  /* ---------- FAQ search ---------- */
+  const faqSearch = $('#faqSearch');
+  if (faqSearch) {
+    faqSearch.addEventListener('input', () => {
+      const query = faqSearch.value.trim().toLowerCase();
+      let visible = 0;
+      $$('.faq__item').forEach((item) => {
+        const match = item.textContent.toLowerCase().includes(query);
+        item.classList.toggle('is-hidden', !match);
+        if (match) visible += 1;
+      });
+      $('#faqNoResults')?.classList.toggle('is-visible', visible === 0);
+    });
+  }
+
+  /* ---------- Story category filter ---------- */
+  const storyChips = $$('.story-chip');
+  const storyCards = $$('.story-card');
+  storyChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const filter = chip.dataset.storyFilter;
+      storyChips.forEach((other) => {
+        const active = other === chip;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      storyCards.forEach((card) => card.classList.toggle('is-hidden', filter !== 'all' && card.dataset.category !== filter));
+    });
+  });
+
+  /* ---------- Table-of-contents active state ---------- */
+  const tocLinks = $$('.toc a[href^="#"]');
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const tocObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    tocLinks.forEach((link) => {
+      const target = $(link.getAttribute('href'));
+      if (target) tocObserver.observe(target);
+    });
+  }
 
   /* ---------- Footer year ---------- */
   const year = $('#year');
