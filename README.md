@@ -27,7 +27,8 @@ A dense, responsive 12-page website for a community-led street-dog and animal-we
 - Warmer cream, sand, forest and sun palette with Fraunces and Plus Jakarta Sans
 - Sticky navigation with a desktop “More” menu and a mobile drawer
 - Shared editorial layout: hero art, breadcrumbs, sidebars, tables, timelines, pull quotes, checklists and related links
-- Reveal animations, counters, progress bars, modal dialogs, toasts and reduced-motion handling
+- Lightweight motion layer: staggered scroll reveals, directional entrances, a drawn headline underline, ink-sweep headings, ambient blobs, button sheen, a reading-progress rail and a map-pin pulse
+- Reveal animations, counters, progress bars, modal dialogs, toasts and full reduced-motion handling
 
 ## Run locally
 

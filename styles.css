@@ -792,10 +792,109 @@ h1, h2, h3, h4, p { margin-top: 0; }
   .article-grid-2 { grid-template-columns: 1fr; }
 }
 
+/* ============================================================
+   Motion layer — small, deliberate movements
+   ============================================================ */
+
+/* Hairline reading-progress rail, injected by script.js */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--coral), var(--sun) 55%, var(--green));
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+  transition: transform .14s linear;
+}
+
+/* Directional entrances for the large visual anchors */
+.js .hero__visual.reveal { transform: translateX(26px) scale(.97); }
+.js .hero__visual.reveal.in-view { transform: none; }
+.js .about__media.reveal { transform: translateX(-26px); }
+.js .about__media.reveal.in-view { transform: none; }
+.js .impact__panel.reveal { transform: translateX(22px); }
+.js .impact__panel.reveal.in-view { transform: none; }
+
+/* The hand-drawn underline lands just after the headline */
+.js .highlight__scribble { transform: rotate(-1.5deg) scaleX(0); transform-origin: left center; }
+.js .hero__title.in-view .highlight__scribble { transform: rotate(-1.5deg) scaleX(1); transition: transform .7s var(--ease) .5s; }
+
+/* Soft ink sweep behind emphasised heading words */
+.section-title em, .page-hero h1 em { position: relative; z-index: 0; }
+.section-title em::after, .page-hero h1 em::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: .06em;
+  height: .18em;
+  border-radius: 999px 40% 60% 999px;
+  background: rgba(246,184,62,.42);
+  transform: scaleX(0) rotate(-1deg);
+  transform-origin: left center;
+  transition: transform .65s var(--ease) .18s;
+  z-index: -1;
+}
+.section-title.is-inked em::after, .page-hero h1.is-inked em::after { transform: scaleX(1) rotate(-1deg); }
+
+/* Ambient movement: slow, transform-only and easy on the browser */
+.js .hero__blob--one { animation: drift-one 22s ease-in-out infinite alternate; }
+.js .hero__blob--two { animation: drift-two 26s ease-in-out infinite alternate; }
+@keyframes drift-one { to { transform: translate3d(18px, 22px, 0); } }
+@keyframes drift-two { to { transform: translate3d(-22px, -16px, 0); } }
+.page-hero__art::before { animation: art-wobble 16s ease-in-out infinite alternate; }
+@keyframes art-wobble { to { transform: rotate(10deg); } }
+.map-card__pin { position: relative; }
+.map-card__pin::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 2px solid var(--coral);
+  border-radius: 50%;
+  animation: pin-ring 3s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes pin-ring {
+  from { transform: scale(.78); opacity: .7; }
+  to { transform: scale(1.75); opacity: 0; }
+}
+
+/* Buttons: a quiet sheen and a tactile press */
+.btn { position: relative; z-index: 0; overflow: hidden; }
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform .7s var(--ease);
+  pointer-events: none;
+  z-index: -1;
+}
+.btn:hover::after { transform: translateX(360%) skewX(-18deg); }
+.btn:active { transform: translateY(0) scale(.97); }
+.btn svg { transition: transform .25s var(--ease); }
+.hero__buttons .btn:hover svg { transform: translateX(4px); }
+
+/* Accordion answers and counters settle in instead of snapping */
+.faq__item[open] p, .fact[open] p { animation: content-in .35s var(--ease) both; }
+@keyframes content-in { from { opacity: 0; transform: translateY(-6px); } }
+.counter.is-done { animation: count-pop .45s var(--ease); }
+@keyframes count-pop { 50% { transform: scale(1.07); } }
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .js .hero__visual.reveal, .js .about__media.reveal, .js .impact__panel.reveal { transform: none; }
+  .js .highlight__scribble { transform: rotate(-1.5deg); }
   .progress__bar i { width: var(--w); }
 }

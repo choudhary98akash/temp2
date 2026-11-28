@@ -34,6 +34,26 @@
     });
   });
 
+  /* ---------- Reading progress rail ---------- */
+  const progressRail = document.createElement('div');
+  progressRail.className = 'reading-progress';
+  progressRail.setAttribute('aria-hidden', 'true');
+  document.body.prepend(progressRail);
+  let progressQueued = false;
+  function paintProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+    progressRail.style.setProperty('--progress', value.toFixed(4));
+    progressQueued = false;
+  }
+  function queueProgress() {
+    if (progressQueued) return;
+    progressQueued = true;
+    requestAnimationFrame(paintProgress);
+  }
+  paintProgress();
+  window.addEventListener('resize', queueProgress, { passive: true });
+
   /* ---------- Header, mobile nav, back-to-top ---------- */
   const header = $('#siteHeader');
   const nav = $('#primaryNav');
@@ -79,6 +99,7 @@
   function onScroll() {
     header?.classList.toggle('is-scrolled', window.scrollY > 10);
     toTop?.classList.toggle('is-visible', window.scrollY > 600);
+    queueProgress();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -86,6 +107,14 @@
 
   /* ---------- Scroll reveals ---------- */
   const revealItems = $$('.reveal');
+  // Give siblings a gentle cascade; explicit --delay values (the hero) win.
+  revealItems.forEach((item) => {
+    if (item.style.getPropertyValue('--delay') || !item.parentElement) return;
+    const siblings = Array.from(item.parentElement.children).filter((el) => el.classList.contains('reveal'));
+    if (siblings.length < 2) return;
+    const index = siblings.indexOf(item);
+    if (index > 0) item.style.setProperty('--delay', `${Math.min(index, 5) * 70}ms`);
+  });
   if ('IntersectionObserver' in window && !reduceMotion) {
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -100,12 +129,28 @@
     revealItems.forEach((item) => item.classList.add('in-view'));
   }
 
+  /* ---------- Heading ink sweep ---------- */
+  const inkTargets = $$('.section-title, .page-hero h1');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const inkObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-inked');
+          inkObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    inkTargets.forEach((el) => inkObserver.observe(el));
+  } else {
+    inkTargets.forEach((el) => el.classList.add('is-inked'));
+  }
+
   /* ---------- Animated counters ---------- */
   const counters = $$('.counter');
   const formatNumber = (value) => new Intl.NumberFormat('en-IN').format(Math.round(value));
   function runCounter(el) {
     const target = Number(el.dataset.target || 0);
-    if (reduceMotion) { el.textContent = formatNumber(target); return; }
+    if (reduceMotion) { el.textContent = formatNumber(target); el.classList.add('is-done'); return; }
     const duration = 1500;
     const start = performance.now();
     const tick = (now) => {
@@ -113,6 +158,7 @@
       const eased = 1 - Math.pow(1 - progress, 4);
       el.textContent = formatNumber(target * eased);
       if (progress < 1) requestAnimationFrame(tick);
+      else el.classList.add('is-done');
     };
     requestAnimationFrame(tick);
   }
