@@ -55,27 +55,35 @@
 
       <nav class="nav" id="primaryNav" aria-label="Primary navigation">
         <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="work.html">What we do</a>
-        <a href="adopt.html">Adopt</a>
-        <a href="rescue.html" class="is-current">Rescue</a>
-        <a href="impact.html">Impact</a>
-        <a href="stories.html">Stories</a>
-        <div class="nav__item" id="navMore">
-          <button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="navDropdown">More <span aria-hidden="true">⌄</span></button>
-          <div class="nav__dropdown" id="navDropdown">
-            <a href="learn.html">Know the facts</a>
-            <a href="involve.html">Get involved</a>
-            <a href="faq.html">FAQs</a>
-            <a href="contact.html">Contact us</a>
-            <a href="donate.html">Donate</a>
+        <div class="nav__item" id="navAbout">
+          <button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="aboutMenu">About <span aria-hidden="true">⌄</span></button>
+          <div class="nav__dropdown" id="aboutMenu">
+            <a href="about.html">About us</a>
+            <a href="work.html">What we do</a>
+            <a href="impact.html">Our impact</a>
+            <a href="stories.html">Stories</a>
           </div>
         </div>
-        <a class="nav__mobile-cta btn btn--primary" href="donate.html">Donate now</a>
+        <div class="nav__item is-current" id="navDogs">
+          <button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="dogsMenu">Adopt &amp; rescue <span aria-hidden="true">⌄</span></button>
+          <div class="nav__dropdown" id="dogsMenu">
+            <a href="adopt.html">Adopt a pet</a>
+            <a href="rescue.html" class="is-current" aria-current="page">Report a rescue</a>
+            <a href="learn.html">Know the facts</a>
+          </div>
+        </div>
+        <div class="nav__item" id="navInvolve">
+          <button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="involveMenu">Get involved <span aria-hidden="true">⌄</span></button>
+          <div class="nav__dropdown" id="involveMenu">
+            <a href="involve.html">Volunteer &amp; foster</a>
+            <a href="donate.html">Donate</a>
+            <a href="faq.html">FAQs</a>
+          </div>
+        </div>
+        <a href="contact.html">Contact</a>
       </nav>
 
       <div class="header__actions">
-        <a class="btn btn--outline header__donate" href="donate.html"><svg aria-hidden="true"><use href="#i-heart"/></svg> Donate</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
           <svg class="icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
           <svg class="icon-close" aria-hidden="true"><use href="#i-close"/></svg>
