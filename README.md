@@ -25,6 +25,7 @@ A dense, responsive 12-page website for a community-led street-dog and animal-we
 ## Design
 
 - Warmer cream, sand, forest and sun palette with Fraunces and Plus Jakarta Sans
+- Abstract orbital-paw signature: a slow print-offset watermark on every hero, ringed section labels, a ringed brand mark and a halftone/concentric-arc footer texture
 - Sticky navigation with five grouped top-level items on wide screens and a hamburger drawer on smaller screens
 - Shared editorial layout: hero art, breadcrumbs, sidebars, tables, timelines, pull quotes, checklists and related links
 - Lightweight motion layer: staggered scroll reveals, directional entrances, a drawn headline underline, ink-sweep headings, ambient blobs, button sheen, a reading-progress rail and a map-pin pulse

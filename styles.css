@@ -98,7 +98,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .site-header.is-scrolled { box-shadow: 0 8px 30px rgba(16,43,37,.08); border-color: var(--line); background: rgba(255,251,243,.96); }
 .header__inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.brand__mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 14px; background: var(--forest); color: var(--sun); transform: rotate(-7deg); transition: transform .3s var(--ease); }
+.brand__mark { position: relative; width: 43px; height: 43px; display: grid; place-items: center; border-radius: 14px; background: var(--forest); color: var(--sun); transform: rotate(-7deg); transition: transform .3s var(--ease); }
+.brand__mark::after { content: ''; position: absolute; inset: -5px -6px; border: 1.5px solid var(--coral); border-radius: 46% 54% 40% 60% / 58% 42% 56% 44%; transform: rotate(-16deg); transition: transform .35s var(--ease); pointer-events: none; }
+.brand:hover .brand__mark::after { transform: rotate(12deg) scale(1.06); }
 .brand__mark svg { width: 25px; height: 25px; fill: currentColor; }
 .brand:hover .brand__mark { transform: rotate(7deg) scale(1.05); }
 .brand__text { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.42rem; letter-spacing: -.045em; line-height: 1; }
@@ -888,6 +890,63 @@ h1, h2, h3, h4, p { margin-top: 0; }
 @keyframes content-in { from { opacity: 0; transform: translateY(-6px); } }
 .counter.is-done { animation: count-pop .45s var(--ease); }
 @keyframes count-pop { 50% { transform: scale(1.07); } }
+
+/* ============================================================
+   Abstract signature — the orbital paw
+   A slow, print-offset watermark that ties every page together.
+   ============================================================ */
+.orbit-mark {
+  position: absolute;
+  aspect-ratio: 1;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--green);
+  opacity: .2;
+  filter: drop-shadow(6px 5px 0 rgba(233,106,67,.16));
+  transform-origin: 50% 50%;
+  animation: orbit-turn 90s linear infinite;
+}
+.orbit-mark--hero { width: min(48vw, 520px); right: 2%; top: -14%; }
+.orbit-mark--page { width: min(44vw, 470px); right: 1%; top: -30%; opacity: .22; }
+@keyframes orbit-turn { to { transform: rotate(360deg); } }
+
+/* A tiny orbiting ring marks every section label like a printer's device. */
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(233,106,67,.12);
+  vertical-align: 0;
+}
+
+/* Concentric arcs and a halftone field give the footer its own texture. */
+.footer { position: relative; overflow: hidden; isolation: isolate; }
+.footer::before, .footer::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
+.footer::before {
+  width: min(1000px, 130vw);
+  aspect-ratio: 1;
+  right: -16%;
+  bottom: -64%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at center, transparent 0 32px, rgba(255,203,92,.13) 33px 34px, transparent 35px 68px);
+}
+.footer::after {
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(115deg, transparent 25%, #000 100%);
+  mask-image: linear-gradient(115deg, transparent 25%, #000 100%);
+}
+.footer > .container { position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+  .orbit-mark--hero { width: 78vw; top: -12%; right: -18%; opacity: .11; }
+  .orbit-mark--page { width: 72vw; top: -18%; right: -16%; opacity: .13; }
+}
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
