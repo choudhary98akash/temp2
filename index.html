@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d3f32">
+  <meta name="description" content="Dogesh Shelter is a community-led rescue, rehabilitation and adoption centre for street dogs and cats. Report a rescue, adopt a companion, volunteer or support our work.">
+  <meta name="author" content="alfadev">
+  <meta name="copyright" content="Dogesh Shelter — Owner: Jagriti Mishra">
+  <title>Dogesh Shelter — From street to safe paws</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-paw" viewBox="0 0 24 24"><path d="M12 13.2c-2.6 0-4.7 2-4.7 4.2 0 1.6 1 2.6 2.3 2.6 1 0 1.6-.5 2.4-.5s1.4.5 2.4.5c1.3 0 2.3-1 2.3-2.6 0-2.2-2.1-4.2-4.7-4.2Z"/><ellipse cx="5.6" cy="10.4" rx="1.9" ry="2.4" transform="rotate(-18 5.6 10.4)"/><ellipse cx="9.4" cy="6.9" rx="1.8" ry="2.4" transform="rotate(-8 9.4 6.9)"/><ellipse cx="14.6" cy="6.9" rx="1.8" ry="2.4" transform="rotate(8 14.6 6.9)"/><ellipse cx="18.4" cy="10.4" rx="1.9" ry="2.4" transform="rotate(18 18.4 10.4)"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.7a5.2 5.2 0 0 0-7.4 0L12 7.1l-1.4-1.4a5.2 5.2 0 1 0-7.4 7.4L12 21.8l8.8-8.7a5.2 5.2 0 0 0 0-7.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.7l1.4 3.6-1.9 1.4a12 12 0 0 0 5.7 5.7l1.4-1.9 3.6 1.4v2.7a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.8" y="5" width="18.4" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 6.5 8.5 6.3 8.5-6.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10.2c0 5.1-7 10.8-7 10.8S5 15.3 5 10.2a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v6c0 5-3.4 8-8 9.2C7.4 20 4 17 4 12V6l8-3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-med" viewBox="0 0 24 24"><path d="M6 3.5h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v9M7.5 12h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7 9 7M5.5 9.2V20h13V9.2M9.7 20v-5.8h4.6V20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5.5C9.5 3.9 6.4 3.4 3 3.8v14c3.4-.4 6.5.1 9 1.7 2.5-1.6 5.6-2.1 9-1.7v-14c-3.4-.4-6.5.1-9 1.7Zm0 0v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.8a1.5 1.5 0 0 1 3 0V11m0-1.2a1.5 1.5 0 0 1 3 0V11m0-.7a1.5 1.5 0 0 1 3 0v4.2c0 3.9-2.4 6.5-6.1 6.5H10c-2 0-3.2-.9-4.3-2.6l-2.3-3.7a1.6 1.6 0 0 1 2.5-2l2.1 2.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 14 9l6.5 2-6.5 2-2 6.5-2-6.5L3.5 11 10 9l2-6.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14.5 21v-7.4h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.6V4.5c-.3 0-1.3-.1-2.4-.1-2.5 0-4.1 1.5-4.1 4.3V10.6H8.6v3h2.6V21h3.3Z" fill="currentColor"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.7" y="5.6" width="18.6" height="12.8" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.4 9.2 5 2.8-5 2.8V9.2Z" fill="currentColor"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.4-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.7 8.6c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.6l-.4.5c.2.4.5.8.9 1.2.4.4.8.7 1.2.9l.5-.4c.2-.2.4-.2.6-.1l1.7.7c.2.1.4.3.4.5v.7c0 .3-.2.6-.6.8-.3.2-.8.3-1.4.2-2.5-.5-4.6-2.6-5.1-5.1-.1-.6 0-1.1.2-1.4.2-.4.5-.6.9-.8Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- Announcement -->
+  <div class="announce">
+    <div class="container announce__inner">
+      <span class="announce__dot" aria-hidden="true"></span>
+      <p>Found a dog in trouble? <strong>24×7 rescue helpline:</strong> <a href="tel:+919876543210">+91&nbsp;98765&nbsp;43210</a></p>
+      <a class="announce__link" href="#report">Report a rescue <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Dogesh Shelter home">
+        <span class="brand__mark" aria-hidden="true"><svg><use href="#i-paw"/></svg></span>
+        <span class="brand__text">Dogesh<span>Shelter</span></span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#work">What we do</a>
+        <a href="#adopt">Adopt</a>
+        <a href="#impact">Impact</a>
+        <a href="#stories">Stories</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav__mobile-cta btn btn--primary" href="#donate">Donate now</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--outline header__donate" href="#donate"><svg aria-hidden="true"><use href="#i-heart"/></svg> Donate</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+          <svg class="icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero__blob hero__blob--one" aria-hidden="true"></div>
+      <div class="hero__blob hero__blob--two" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="eyebrow reveal" style="--delay:0ms"><span class="eyebrow__pulse"></span> A community-led shelter · Est. 2018</div>
+          <h1 class="hero__title reveal" style="--delay:80ms">Every street dog deserves a <span class="highlight">safe paw<span class="highlight__scribble" aria-hidden="true"></span></span> to come home to.</h1>
+          <p class="hero__lede reveal" style="--delay:160ms">We rescue, treat and rehome street dogs and cats — then stay with them through every muddy, tail-wagging step of the journey.</p>
+          <div class="hero__buttons reveal" style="--delay:240ms">
+            <a class="btn btn--primary btn--lg" href="#adopt">Meet your new friend <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost btn--lg" href="#report"><svg aria-hidden="true"><use href="#i-phone"/></svg> Report a rescue</a>
+          </div>
+          <div class="hero__proof reveal" style="--delay:320ms">
+            <div class="avatars" aria-hidden="true">
+              <span>RS</span><span>AK</span><span>MM</span><span>+</span>
+            </div>
+            <div><strong>3,200+</strong> volunteers &amp; adopters across 42 localities</div>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" style="--delay:180ms">
+          <div class="hero__frame">
+            <img src="assets/images/hero-dog.webp" alt="A rescued dog looking hopefully at the camera" width="1400" height="1500" fetchpriority="high">
+            <div class="hero__frame-tint" aria-hidden="true"></div>
+          </div>
+          <div class="float-card float-card--top">
+            <span class="float-card__icon"><svg aria-hidden="true"><use href="#i-med"/></svg></span>
+            <span><strong>1,840</strong><small>free treatments this year</small></span>
+          </div>
+          <div class="float-card float-card--bottom">
+            <span class="float-card__icon float-card__icon--sun"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
+            <span><strong>912</strong><small>forever homes found</small></span>
+          </div>
+          <div class="hero__seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><defs><path id="sealPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#sealPath">COMPASSION IN ACTION • KINDNESS EVERY DAY • </textPath></text></svg>
+            <svg class="hero__seal-paw"><use href="#i-paw"/></svg>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to learn more"><span></span> Scroll to explore</a>
+    </section>
+
+    <!-- Marquee -->
+    <section class="marquee" aria-label="Our commitments">
+      <div class="marquee__track">
+        <span>Rescue <b>✦</b> Heal <b>✦</b> Sterilise <b>✦</b> Vaccinate <b>✦</b> Adopt <b>✦</b> Educate <b>✦</b></span>
+        <span aria-hidden="true">Rescue <b>✦</b> Heal <b>✦</b> Sterilise <b>✦</b> Vaccinate <b>✦</b> Adopt <b>✦</b> Educate <b>✦</b></span>
+      </div>
+    </section>
+
+    <!-- Stats strip -->
+    <section class="stats" aria-label="Our impact at a glance">
+      <div class="container stats__grid">
+        <div class="stat reveal"><strong class="counter" data-target="12400">0</strong><span>Dogs &amp; cats rescued</span></div>
+        <div class="stat reveal" style="--delay:80ms"><strong class="counter" data-target="8900">0</strong><span>Happy adoptions</span></div>
+        <div class="stat reveal" style="--delay:160ms"><strong class="counter" data-target="1840">0</strong><span>Free medical treatments</span></div>
+        <div class="stat reveal" style="--delay:240ms"><strong><span class="counter" data-target="24">0</span>×7</strong><span>Rescue helpline</span></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__media reveal">
+          <div class="about__image-wrap">
+            <img src="assets/images/about-care.webp" alt="A volunteer gently caring for a rescued dog" width="1100" height="900" loading="lazy">
+          </div>
+          <div class="about__badge">
+            <svg aria-hidden="true"><use href="#i-spark"/></svg>
+            <span>Kindness is<br><strong>our whole job.</strong></span>
+          </div>
+          <div class="about__years"><strong>8</strong><span>years of showing up,<br>rain or shine</span></div>
+        </div>
+        <div class="about__copy">
+          <p class="section-label reveal">01 / Who we are</p>
+          <h2 class="section-title reveal" style="--delay:60ms">We don't just shelter animals. We <em>restore faith.</em></h2>
+          <p class="section-lede reveal" style="--delay:120ms">Dogesh Shelter began with one injured indie dog named Bhola, a monsoon evening, and a promise from our founder Jagriti Mishra: no animal would be left to suffer because nobody noticed.</p>
+          <p class="body-text reveal" style="--delay:180ms">Today our rescuers, vets, foster families and patient walkers work across 42 localities. We respond to distress calls, provide emergency and long-term care, run animal birth control and vaccination drives, and carefully match each healthy animal with a family that is ready for a lifelong commitment.</p>
+          <div class="values reveal" style="--delay:240ms">
+            <div class="value"><span class="value__icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><div><strong>Compassion first</strong><small>Every life is worth the extra effort.</small></div></div>
+            <div class="value"><span class="value__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><strong>Science-led care</strong><small>Protocol-driven, vet-supervised, transparent.</small></div></div>
+            <div class="value"><span class="value__icon"><svg aria-hidden="true"><use href="#i-hand"/></svg></span><div><strong>Community powered</strong><small>Locals are the heart of every rescue.</small></div></div>
+          </div>
+          <a class="text-link reveal" style="--delay:300ms" href="#work">See how our work happens <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we do -->
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">02 / What we do</p>
+            <h2 class="section-title">A complete path from <em>street to sofa.</em></h2>
+          </div>
+          <p class="section-lede">Rescue is the first hour. Healing, patience and the right home are the rest of the story.</p>
+        </div>
+        <div class="work__grid">
+          <article class="work-card reveal" style="--delay:0ms">
+            <div class="work-card__top"><span class="work-card__num">01</span><span class="work-card__icon work-card__icon--coral"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></div>
+            <h3>Emergency rescue</h3>
+            <p>24×7 response to injured, abandoned or trapped animals. Our trained teams arrive with a rescue van, medical kit and a calm approach.</p>
+            <ul><li>Trauma &amp; roadside injuries</li><li>Distress-call response</li><li>Safe transport to care</li></ul>
+            <a class="work-card__link" href="#report">Call for help <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="work-card reveal" style="--delay:80ms">
+            <div class="work-card__top"><span class="work-card__num">02</span><span class="work-card__icon work-card__icon--green"><svg aria-hidden="true"><use href="#i-med"/></svg></span></div>
+            <h3>Medical &amp; rehabilitation</h3>
+            <p>Treatment, nutrition, sterilisation and vaccination — followed by patient socialisation so a street-wise dog can learn to trust again.</p>
+            <ul><li>Vet-supervised treatment</li><li>ABC &amp; anti-rabies vaccination</li><li>Behaviour enrichment</li></ul>
+            <a class="work-card__link" href="#impact">See our impact <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="work-card reveal" style="--delay:160ms">
+            <div class="work-card__top"><span class="work-card__num">03</span><span class="work-card__icon work-card__icon--sun"><svg aria-hidden="true"><use href="#i-home"/></svg></span></div>
+            <h3>Adoption &amp; aftercare</h3>
+            <p>No rushed matches. We learn about your home and your routine, then support you with settling-in advice for the first crucial months.</p>
+            <ul><li>Temperament matching</li><li>Trial &amp; nurture period</li><li>Lifetime guidance</li></ul>
+            <a class="work-card__link" href="#adopt">Meet adoptable pets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="work-card reveal" style="--delay:240ms">
+            <div class="work-card__top"><span class="work-card__num">04</span><span class="work-card__icon work-card__icon--blue"><svg aria-hidden="true"><use href="#i-book"/></svg></span></div>
+            <h3>Community education</h3>
+            <p>School visits, colony workshops and bite-prevention sessions that replace fear with understanding — and turn bystanders into rescuers.</p>
+            <ul><li>School &amp; colony programmes</li><li>Responsible pet ownership</li><li>Volunteer training</li></ul>
+            <a class="work-card__link" href="#faq">Read the facts <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adopt -->
+    <section class="section adopt" id="adopt">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="section-label">03 / Adoption</p>
+            <h2 class="section-title">Your new best friend is <em>waiting here.</em></h2>
+          </div>
+          <div class="adopt__intro">
+            <p class="section-lede">Every pet below has a story, a personality and a very strong opinion about snacks. Meet them, then tell us who you are.</p>
+            <div class="filter-chips" role="group" aria-label="Filter adoptable animals">
+              <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All friends</button>
+              <button class="chip" type="button" data-filter="dog" aria-pressed="false">Dogs</button>
+              <button class="chip" type="button" data-filter="puppy" aria-pressed="false">Puppies</button>
+              <button class="chip" type="button" data-filter="cat" aria-pressed="false">Cats</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pet-grid" id="petGrid">
+          <article class="pet-card reveal" data-type="dog" data-pet='{"name":"Rotti","type":"Dog","age":"2 years","gender":"Female","size":"Medium","traits":["Gentle","Loves kids","Walks well"],"story":"Found near a busy market with a healing leg fracture, Rotti now treats the shelter gate like her personal kingdom. She is calm with children and has mastered exactly two tricks: sit, and look adorable.","image":"assets/images/adopt-rotti.webp","tag":"Ready for a home"}'>
+            <div class="pet-card__media"><img src="assets/images/adopt-rotti.webp" alt="Rotti, a gentle medium-sized dog" width="800" height="640" loading="lazy"><span class="pet-card__tag">Ready for a home</span><button class="pet-card__heart" type="button" aria-label="Save Rotti to favourites"><svg aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+            <div class="pet-card__body"><div class="pet-card__row"><h3>Rotti</h3><span>♀ · 2 yrs</span></div><p>Gentle soul, great with kids, professional snack detector.</p><div class="pet-card__traits"><span>Gentle</span><span>Good with kids</span><span>Medium</span></div><button class="pet-card__btn" type="button">Meet Rotti <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </article>
+          <article class="pet-card reveal" style="--delay:70ms" data-type="dog" data-pet='{"name":"Brownie","type":"Dog","age":"4 years","gender":"Male","size":"Medium","traits":["Loyal","Quiet","Loves Company"],"story":"Brownie spent years guarding a tea stall. When the stall closed, he refused to leave — so our team brought him home. He is a quiet, loyal companion who adores a slow evening walk.","image":"assets/images/adopt-brownie.webp","tag":"VIP (Very Important Pup)"}'>
+            <div class="pet-card__media"><img src="assets/images/adopt-brownie.webp" alt="Brownie, a loyal medium-sized dog" width="800" height="640" loading="lazy"><span class="pet-card__tag">Very important pup</span><button class="pet-card__heart" type="button" aria-label="Save Brownie to favourites"><svg aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+            <div class="pet-card__body"><div class="pet-card__row"><h3>Brownie</h3><span>♂ · 4 yrs</span></div><p>The loyal guardian of a now-closed tea stall, looking for a new porch.</p><div class="pet-card__traits"><span>Loyal</span><span>Calm</span><span>Medium</span></div><button class="pet-card__btn" type="button">Meet Brownie <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </article>
+          <article class="pet-card reveal" style="--delay:140ms" data-type="puppy" data-pet='{"name":"Miso","type":"Puppy","age":"4 months","gender":"Female","size":"Small","traits":["Playful","Curious","Fast learner"],"story":"Miso arrived with three siblings in a cardboard box. She is the first to try everything, the last to sleep, and already sits on command (usually for a biscuit).","image":"assets/images/adopt-miso.webp","tag":"Puppy love"}'>
+            <div class="pet-card__media"><img src="assets/images/adopt-miso.webp" alt="Miso, a playful young puppy" width="800" height="640" loading="lazy"><span class="pet-card__tag">Puppy love</span><button class="pet-card__heart" type="button" aria-label="Save Miso to favourites"><svg aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+            <div class="pet-card__body"><div class="pet-card__row"><h3>Miso</h3><span>♀ · 4 mo</span></div><p>Curious, bouncy and already mastering the art of the puppy nap.</p><div class="pet-card__traits"><span>Playful</span><span>Fast learner</span><span>Small</span></div><button class="pet-card__btn" type="button">Meet Miso <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </article>
+          <article class="pet-card reveal" data-type="dog" data-pet='{"name":"Shalu","type":"Dog","age":"3 years","gender":"Female","size":"Small","traits":["Affectionate","Great with dogs","Apartment-ready"],"story":"Shalu was rescued from a flooded drainage line. She is tiny, fearless and gets along beautifully with other dogs. Apartment living suits her just fine.","image":"assets/images/adopt-shalu.webp","tag":"Apartment friendly"}'>
+            <div class="pet-card__media"><img src="assets/images/adopt-shalu.webp" alt="Shalu, a small affectionate dog" width="800" height="640" loading="lazy"><span class="pet-card__tag">Apartment friendly</span><button class="pet-card__heart" type="button" aria-label="Save Shalu to favourites"><svg aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+            <div class="pet-card__body"><div class="pet-card__row"><h3>Shalu</h3><span>♀ · 3 yrs</span></div><p>Flood-rescue survivor with a big heart and excellent manners.</p><div class="pet-card__traits"><span>Affectionate</span><span>Great with dogs</span><span>Small</span></div><button class="pet-card__btn" type="button">Meet Shalu <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </article>
+          <article class="pet-card reveal" style="--delay:70ms" data-type="puppy" data-pet='{"name":"Tuffy","type":"Puppy","age":"5 months","gender":"Male","size":"Medium","traits":["Energetic","Friendly","Loves water"],"story":"Tuffy was found shivering beside a canal and is now the most enthusiastic swimmer at our centre. He needs an active family who will throw the ball more than once.","image":"assets/images/adopt-tuffy.webp","tag":"Adventure buddy"}'>
+            <div class="pet-card__media"><img src="assets/images/adopt-tuffy.webp" alt="Tuffy, an energetic young dog" width="800" height="640" loading="lazy"><span class="pet-card__tag">Adventure buddy</span><button class="pet-card__heart" type="button" aria-label="Save Tuffy to favourites"><svg aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+            <div class="pet-card__body"><div class="pet-card__row"><h3>Tuffy</h3><span>♂ · 5 mo</span></div><p>An energetic, friendly pup who thinks every puddle is a swimming pool.</p><div class="pet-card__traits"><span>Energetic</span><span>Friendly</span><span>Medium</span></div><button class="pet-card__btn" type="button">Meet Tuffy <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </article>
+          <article class="pet-card reveal" style="--delay:140ms" data-type="cat" data-pet='{"name":"Coco","type":"Cat","age":"1 year","gender":"Female","size":"Small","traits":["Independent","Gentle","Litter trained"],"story":"Coco lived behind a bakery and charmed every delivery driver in the lane. She is independent, clean and happiest on a sunny windowsill.","image":"assets/images/adopt-coco.webp","tag":"Sunbeam enthusiast"}'>
+            <div class="pet-card__media"><img src="assets/images/adopt-coco.webp" alt="Coco, a gentle cat" width="800" height="640" loading="lazy"><span class="pet-card__tag">Sunbeam enthusiast</span><button class="pet-card__heart" type="button" aria-label="Save Coco to favourites"><svg aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+            <div class="pet-card__body"><div class="pet-card__row"><h3>Coco</h3><span>♀ · 1 yr</span></div><p>Bakery-backstreet legend, now accepting applications for sunny windowsills.</p><div class="pet-card__traits"><span>Gentle</span><span>Litter trained</span><span>Cat</span></div><button class="pet-card__btn" type="button">Meet Coco <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </article>
+        </div>
+
+        <p class="adopt__note reveal">Not ready to adopt? You can still change a life — <a href="#involve">foster, volunteer or sponsor a pet</a>.</p>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="section-label">04 / The journey</p><h2 class="section-title">How a rescue becomes a <em>reunion.</em></h2></div>
+          <p class="section-lede">No animal is rushed through our doors. Every step is documented, patient and built around trust.</p>
+        </div>
+        <div class="steps">
+          <div class="steps__line" aria-hidden="true"></div>
+          <article class="step reveal"><span class="step__num">01</span><h3>The call</h3><p>You report an animal in need. Our helpline triages the situation in minutes.</p></article>
+          <article class="step reveal" style="--delay:90ms"><span class="step__num">02</span><h3>The rescue</h3><p>A trained team reaches the spot with a vet kit, vehicle and a gentle plan.</p></article>
+          <article class="step reveal" style="--delay:180ms"><span class="step__num">03</span><h3>The healing</h3><p>Treatment, nutrition, vaccination and patient human contact begin the same day.</p></article>
+          <article class="step reveal" style="--delay:270ms"><span class="step__num">04</span><h3>The match</h3><p>We understand your lifestyle and introduce you to animals who truly fit it.</p></article>
+          <article class="step reveal" style="--delay:360ms"><span class="step__num">05</span><h3>The forever</h3><p>Adoption, a settling-in plan and a lifetime of support from our team.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section class="section impact" id="impact">
+      <div class="container impact__grid">
+        <div class="impact__copy">
+          <p class="section-label section-label--light reveal">05 / Our impact</p>
+          <h2 class="section-title section-title--light reveal" style="--delay:60ms">Small acts. <em>Measurable change.</em></h2>
+          <p class="section-lede section-lede--light reveal" style="--delay:120ms">We publish our numbers because trust is built in daylight. Here is what our community made possible this year.</p>
+          <div class="impact__numbers reveal" style="--delay:180ms">
+            <div><strong class="counter" data-target="3240">0</strong><span>Rescues this year</span></div>
+            <div><strong class="counter" data-target="912">0</strong><span>Adoptions</span></div>
+            <div><strong class="counter" data-target="42">0</strong><span>Localities covered</span></div>
+            <div><strong class="counter" data-target="96">0</strong><span>% follow-up rate</span></div>
+          </div>
+        </div>
+        <div class="impact__panel reveal" style="--delay:120ms">
+          <div class="progress"><div class="progress__head"><span>Emergency response time</span><strong>Under 45 min</strong></div><div class="progress__bar"><i style="--w:82%"></i></div></div>
+          <div class="progress"><div class="progress__head"><span>ABC &amp; vaccination coverage</span><strong>2,680 animals</strong></div><div class="progress__bar"><i style="--w:68%"></i></div></div>
+          <div class="progress"><div class="progress__head"><span>Pets in stable foster homes</span><strong>214</strong></div><div class="progress__bar"><i style="--w:56%"></i></div></div>
+          <div class="progress"><div class="progress__head"><span>Community volunteers trained</span><strong>1,120</strong></div><div class="progress__bar"><i style="--w:74%"></i></div></div>
+          <div class="impact__quote"><svg aria-hidden="true"><use href="#i-paw"/></svg><p>“The colony near our school used to fear the dogs. Now the children name them, feed them and call us when one is hurt.”</p><cite>— Anita, community volunteer</cite></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories -->
+    <section class="section stories" id="stories">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="section-label">06 / Real stories</p><h2 class="section-title">The good kind of <em>news.</em></h2></div>
+          <p class="section-lede">Every name here started as a rescue number on a spreadsheet.</p>
+        </div>
+        <div class="stories__grid">
+          <article class="story-card reveal">
+            <img src="assets/images/story-1.webp" alt="A rescued dog resting after adoption" width="700" height="700" loading="lazy">
+            <div class="story-card__body"><span class="story-card__tag">FROM THE DIARIES</span><h3>Bhola went home in a raincoat</h3><p>The dog who started it all now lives two floors up, hates baths and insists on walking his human every morning at six.</p><a href="#adopt">Meet more like Bhola <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="story-card reveal" style="--delay:90ms">
+            <img src="assets/images/story-2.webp" alt="A rescued cat curled up comfortably" width="700" height="700" loading="lazy">
+            <div class="story-card__body"><span class="story-card__tag">FROM THE DIARIES</span><h3>Coco chose the windowsill</h3><p>She arrived shy and left a week later with a family, a name and a permanent place in the afternoon sun.</p><a href="#adopt">Meet Coco <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="story-card reveal" style="--delay:180ms">
+            <img src="assets/images/story-3.webp" alt="A calm rescued cat looking at the camera" width="700" height="700" loading="lazy">
+            <div class="story-card__body"><span class="story-card__tag">FROM THE DIARIES</span><h3>A colony that learned to care</h3><p>After eight education sessions, residents now run their own feeding rota and call us before a dog gets hurt.</p><a href="#work">How we educate <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learn / facts -->
+    <section class="section learn">
+      <div class="container learn__grid">
+        <div class="learn__intro reveal">
+          <p class="section-label">07 / Know the facts</p>
+          <h2 class="section-title">Kindness works. <em>Here's the proof.</em></h2>
+          <p class="section-lede">A few things we wish every neighbourhood knew about street dogs — and the evidence behind them.</p>
+          <div class="learn__stats">
+            <div class="learn__stat"><strong>1.53 crore</strong><span>stray dogs officially counted in India's 20th Livestock Census (2019)</span></div>
+            <div class="learn__stat"><strong>~9.1 million</strong><span>animal bites estimated in India each year, over three-quarters from dogs <a href="https://www.who.int/india/health-topics/rabies" target="_blank" rel="noopener" aria-label="Source: WHO India">↗</a></span></div>
+            <div class="learn__stat"><strong>Zero</strong><span>dog-mediated human rabies deaths in Goa in 2018 and 2019 after sustained vaccination <a href="https://www.gavi.org/vaccineswork/can-india-finally-eliminate-rabies-state-level-study-goa-offers-hopeful-signs" target="_blank" rel="noopener" aria-label="Source: Gavi VaccinesWork">↗</a></span></div>
+          </div>
+          <a class="text-link" href="#faq">Read all FAQs <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="learn__list">
+          <details class="fact reveal" open>
+            <summary><span>01</span><strong>Street dogs are community animals, not abandoned pets.</strong><svg aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+            <p>They live alongside people and are recognised as community dogs in Indian policy. Rule 20 of the Animal Birth Control (Dogs) Rules, 2023 asks housing associations and local bodies to provide designated feeding spots away from play areas and entrances. Humane, scientific management — not removal — is the accepted approach.</p>
+          </details>
+          <details class="fact reveal" style="--delay:70ms">
+            <summary><span>02</span><strong>ABC–AR is the humane, evidence-backed solution.</strong><svg aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+            <p>Animal Birth Control with anti-rabies vaccination stabilises the street-dog population and reduces bites over time. The 2023 Rules set out humane capture, ear-notching, deworming, vaccination and release at the exact point of capture. AWBI states that killing or removing dogs has no proven lasting effect.</p>
+          </details>
+          <details class="fact reveal" style="--delay:140ms">
+            <summary><span>03</span><strong>A dog bite is preventable — and treatable.</strong><svg aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+            <p>Wash the wound with soap and running water for at least 15 minutes and reach a government hospital the same day for post-exposure vaccination. Rabies is almost always fatal once symptoms start, but prompt wound care and vaccination prevent most deaths.</p>
+          </details>
+          <details class="fact reveal" style="--delay:210ms">
+            <summary><span>04</span><strong>Reporting early changes everything.</strong><svg aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+            <p>A quick call about an injured or trapped animal is often the difference between a long recovery and a lost life. Note the location, keep a safe distance, never use tongs or chains, and let a trained team handle the rescue.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get involved -->
+    <section class="section involve" id="involve">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="section-label">08 / Get involved</p><h2 class="section-title">There's a place for you <em>in this story.</em></h2></div>
+          <p class="section-lede">You don't need a big cheque or a big backyard. You just need to start somewhere.</p>
+        </div>
+        <div class="involve__grid">
+          <article class="involve-card reveal"><span class="involve-card__icon"><svg aria-hidden="true"><use href="#i-hand"/></svg></span><h3>Volunteer your time</h3><p>Walk dogs, help at adoption fairs, drive the rescue van or teach in a colony school. We'll train you.</p><a href="#report" class="text-link">Join the team <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+          <article class="involve-card reveal" style="--delay:80ms"><span class="involve-card__icon"><svg aria-hidden="true"><use href="#i-home"/></svg></span><h3>Foster for a while</h3><p>Give a recovering animal a quiet temporary home. We cover medical costs and stay with you the whole way.</p><a href="#report" class="text-link">Become a foster <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+          <article class="involve-card reveal" style="--delay:160ms"><span class="involve-card__icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><h3>Sponsor a rescue</h3><p>One monthly gift pays for food, medicine and aftercare for an animal who has nobody else.</p><a href="#donate" class="text-link">Sponsor a pet <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donate -->
+    <section class="donate" id="donate">
+      <div class="container donate__grid">
+        <div class="donate__copy reveal">
+          <p class="section-label section-label--light">09 / Support us</p>
+          <h2 class="section-title section-title--light">Your kindness has <em>a very real price tag.</em></h2>
+          <p class="section-lede section-lede--light">Every rupee goes to food, medicine, transport and aftercare. No glossy office. No big overheads. Just work that shows up.</p>
+          <ul class="donate__promises"><li><svg aria-hidden="true"><use href="#i-check"/></svg> 80G tax receipts available</li><li><svg aria-hidden="true"><use href="#i-check"/></svg> Quarterly transparent impact reports</li><li><svg aria-hidden="true"><use href="#i-check"/></svg> 100% of your gift goes to animal care</li></ul>
+          <div class="donate__faces" aria-hidden="true"><span>🐕</span><span>🐕</span><span>🐈</span><span>🐶</span><small>They're counting on us.</small></div>
+        </div>
+        <div class="donate__form-wrap reveal" style="--delay:100ms">
+          <form class="donate-form" id="donateForm" novalidate>
+            <div class="donate-form__head"><span>Make a difference</span><div class="toggle" role="group" aria-label="Donation frequency"><button class="toggle__btn is-active" type="button" data-frequency="once" aria-pressed="true">One-time</button><button class="toggle__btn" type="button" data-frequency="monthly" aria-pressed="false">Monthly</button></div></div>
+            <p class="donate-form__label">Choose an amount</p>
+            <div class="amounts" role="group" aria-label="Donation amount">
+              <button class="amount" type="button" data-amount="500">₹500</button>
+              <button class="amount is-active" type="button" data-amount="1000" aria-pressed="true">₹1,000</button>
+              <button class="amount" type="button" data-amount="2500">₹2,500</button>
+              <button class="amount" type="button" data-amount="5000">₹5,000</button>
+            </div>
+            <label class="custom-amount">Other amount (₹)<input type="number" id="customAmount" min="100" step="100" placeholder="Enter amount" inputmode="numeric"></label>
+            <div class="donate-impact"><span class="donate-impact__icon">🐾</span><p id="impactText">This gift covers three days of food, medicine and aftercare for a rescued dog.</p></div>
+            <label class="field"><span>Full name</span><input type="text" id="donorName" name="name" placeholder="Your name" autocomplete="name" required></label>
+            <label class="field"><span>Email address</span><input type="email" id="donorEmail" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+            <button class="btn btn--sun btn--full" type="submit">Continue to donate <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="donate-form__fine">Secure demo flow — no payment is processed on this preview site.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Report / Contact -->
+    <section class="section report" id="report">
+      <div class="container report__grid">
+        <div class="report__info reveal">
+          <p class="section-label">10 / Reach us</p>
+          <h2 class="section-title">Need help? <em>We're listening.</em></h2>
+          <p class="section-lede">Tell us what you saw and where. A real person reads every report, usually within minutes.</p>
+          <div class="contact-list">
+            <a href="tel:+919876543210"><span><svg aria-hidden="true"><use href="#i-phone"/></svg></span><div><small>24×7&nbsp;rescue&nbsp;helpline</small><strong>+91&nbsp;98765&nbsp;43210</strong></div></a>
+            <a href="mailto:hello@dogeshshelter.org"><span><svg aria-hidden="true"><use href="#i-mail"/></svg></span><div><small>Email us</small><strong>hello@dogeshshelter.org</strong></div></a>
+            <div><span><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><small>Shelter &amp; clinic</small><strong>Sector 12, Noida, Uttar Pradesh</strong></div></div>
+            <div><span><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><small>Visit us</small><strong>Daily, 9 am – 7 pm</strong></div></div>
+          </div>
+          <a class="btn btn--primary" href="https://wa.me/919876543210" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg> Chat on WhatsApp</a>
+        </div>
+        <form class="report-form reveal" id="reportForm" style="--delay:100ms" novalidate>
+          <h3>Report an animal in need</h3>
+          <p>Tell us enough to find them. Please don't attempt a risky rescue yourself.</p>
+          <div class="form-row">
+            <label class="field"><span>Your name</span><input type="text" name="name" placeholder="Full name" autocomplete="name" required><small class="error">Please enter your name</small></label>
+            <label class="field"><span>Phone number</span><input type="tel" name="phone" placeholder="10-digit mobile number" inputmode="numeric" pattern="[0-9]{10}" required><small class="error">Enter a valid 10-digit number</small></label>
+          </div>
+          <label class="field"><span>Where is the animal?</span><input type="text" name="location" placeholder="Landmark, street or locality" required><small class="error">Please add a location</small></label>
+          <label class="field"><span>What's happening?</span><select name="issue" required><option value="">Choose a situation</option><option>Injured or bleeding</option><option>Trapped or stuck</option><option>Sick / needs medical care</option><option>Abandoned puppies or kittens</option><option>Aggressive dog in a public place</option><option>Something else</option></select><small class="error">Please choose a situation</small></label>
+          <label class="field"><span>Anything else we should know?</span><textarea name="details" rows="4" placeholder="Describe the animal, the exact spot and any immediate danger…"></textarea></label>
+          <label class="check"><input type="checkbox" name="consent" required><span>I confirm the details are accurate and I'll keep a safe distance until your team arrives.</span><small class="error">Please confirm</small></label>
+          <button class="btn btn--primary btn--full" type="submit">Send rescue report <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="report-form__note">For an emergency, calling the helpline is always faster than filling this form.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container faq__grid">
+        <div class="faq__intro reveal">
+          <p class="section-label">11 / Good questions</p>
+          <h2 class="section-title">Before you <em>ask us anything…</em></h2>
+          <p class="section-lede">Still curious? Write to us at <a href="mailto:hello@dogeshshelter.org">hello@dogeshshelter.org</a>.</p>
+          <div class="faq__paw" aria-hidden="true"><svg><use href="#i-paw"/></svg></div>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item reveal" open><summary>How long does adoption take?<span aria-hidden="true">+</span></summary><p>Usually two to four weeks. We start with a conversation about your home, arrange a meeting with the animal, and often suggest a short trial period. It isn't a race — the right match lasts a decade or more.</p></details>
+          <details class="faq__item reveal"><summary>Does adopting cost money?<span aria-hidden="true">+</span></summary><p>There is a modest adoption fee that helps cover vaccination, sterilisation and medical care already given. We share the full breakup before you decide. Fostering costs nothing — we cover the medical bills.</p></details>
+          <details class="faq__item reveal"><summary>Can I adopt if I live in an apartment?<span aria-hidden="true">+</span></summary><p>Absolutely. Several of our dogs are apartment-ready. We look at your daily routine, exercise plans and building rules rather than just the size of your home.</p></details>
+          <details class="faq__item reveal"><summary>Do you only rescue dogs?<span aria-hidden="true">+</span></summary><p>No. We care for cats and other small animals too, and our community programmes cover responsible pet ownership for all companion animals.</p></details>
+          <details class="faq__item reveal"><summary>What should I do if I see an injured street dog?<span aria-hidden="true">+</span></summary><p>Keep a safe distance, don't try to lift or chase the animal, note the exact location and call our helpline. Never use tongs, wires or chains — trained teams use humane capture methods. If it's an emergency, call 102 or a local vet too. Your calm observation is genuinely useful.</p></details>
+          <details class="faq__item reveal"><summary>Should I feed street dogs in my neighbourhood?<span aria-hidden="true">+</span></summary><p>Yes, thoughtfully: feed at a mutually agreed designated spot, away from children's play areas, entrances and exits; clean up afterwards; and coordinate with sterilisation and vaccination drives. Rule 20 of India's ABC Rules, 2023 recognises designated feeding spots.</p></details>
+          <details class="faq__item reveal"><summary>What if I'm bitten or scratched?<span aria-hidden="true">+</span></summary><p>Wash the wound with soap and running water for at least 15 minutes, then go to a government hospital the same day for post-exposure vaccination. Don't wait to see whether the dog becomes ill.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <div class="container newsletter__inner reveal">
+        <div><span class="newsletter__icon"><svg aria-hidden="true"><use href="#i-paw"/></svg></span><div><h2>Good news, straight to your inbox.</h2><p>Rescue updates, adoption stories and ways to help. No spam, ever.</p></div></div>
+        <form class="newsletter__form" id="newsletterForm" novalidate><label class="sr-only" for="newsletterEmail">Email address</label><input type="email" id="newsletterEmail" placeholder="Your email address" required><button class="btn btn--sun" type="submit">Subscribe</button><small class="newsletter__msg" id="newsletterMsg" role="status"></small></form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="#top"><span class="brand__mark" aria-hidden="true"><svg><use href="#i-paw"/></svg></span><span class="brand__text">Dogesh<span>Shelter</span></span></a>
+          <p>From street to safe paws. A community-led animal welfare initiative based in Noida, India.</p>
+          <div class="socials"><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a><a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a></div>
+        </div>
+        <div class="footer__col"><h3>Explore</h3><a href="#about">About us</a><a href="#work">What we do</a><a href="#adopt">Adopt a pet</a><a href="#impact">Our impact</a><a href="#stories">Success stories</a></div>
+        <div class="footer__col"><h3>Get involved</h3><a href="#involve">Volunteer</a><a href="#involve">Foster</a><a href="#donate">Donate</a><a href="#report">Report a rescue</a><a href="#faq">FAQs</a></div>
+        <div class="footer__col"><h3>Contact</h3><a href="tel:+919876543210">+91&nbsp;98765&nbsp;43210</a><a href="mailto:hello@dogeshshelter.org">hello@dogeshshelter.org</a><span>Sector 12, Noida, U.P.</span><span>Open daily · 9 am – 7 pm</span></div>
+      </div>
+      <div class="footer__bottom"><p>© <span id="year">2026</span> Dogesh Shelter. Made with care for animals who can't ask for it. <span class="footer__credit">Owner: <strong>Jagriti Mishra</strong> · Designed &amp; developed by <strong>alfadev</strong>.</span></p><div><a href="#faq">Privacy</a><a href="#faq">Terms</a><a href="#top">Back to top ↑</a></div></div>
+      <p class="footer__sources">Sources: <a href="https://www.who.int/india/health-topics/rabies" target="_blank" rel="noopener">WHO India — rabies</a> · <a href="https://awbi.gov.in/uploads/regulations/174073561494ABC_HandBook.pdf" target="_blank" rel="noopener">Animal Welfare Board of India — ABC Handbook</a> · <a href="https://www.globalanimallaw.org/downloads/database/national/india/animal-birth-control-rules-2023.pdf" target="_blank" rel="noopener">Animal Birth Control (Dogs) Rules, 2023</a> · <a href="https://dahd.gov.in:80/schemes/programmes/animal-husbandry-statistics" target="_blank" rel="noopener">20th Livestock Census</a> · <a href="https://www.gavi.org/vaccineswork/can-india-finally-eliminate-rabies-state-level-study-goa-offers-hopeful-signs" target="_blank" rel="noopener">Gavi — Goa rabies control</a>. This is a demonstration site: all shelter figures, pets, stories and contact details are illustrative and should be replaced before launch.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+
+  <!-- Pet modal -->
+  <dialog class="modal pet-modal" id="petModal" aria-labelledby="petModalTitle">
+    <button class="modal__close" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="pet-modal__grid">
+      <img id="petModalImage" src="assets/images/adopt-rotti.webp" alt="" width="800" height="640">
+      <div class="pet-modal__body">
+        <span class="pet-modal__tag" id="petModalTag">Ready for a home</span>
+        <h2 id="petModalTitle">Rotti</h2>
+        <p class="pet-modal__meta" id="petModalMeta"></p>
+        <div class="pet-modal__traits" id="petModalTraits"></div>
+        <p class="pet-modal__story" id="petModalStory"></p>
+        <div class="pet-modal__checks"><span><svg aria-hidden="true"><use href="#i-check"/></svg> Vaccinated</span><span><svg aria-hidden="true"><use href="#i-check"/></svg> Sterilised</span><span><svg aria-hidden="true"><use href="#i-check"/></svg> Microchipped</span></div>
+        <a class="btn btn--primary btn--full" id="petInterest" href="#report">I'm interested in adopting <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="pet-modal__fine">Our adoption coordinator will call to chat — no pressure, no obligation.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Generic confirmation modal -->
+  <dialog class="modal confirm-modal" id="confirmModal" aria-labelledby="confirmTitle">
+    <button class="modal__close" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="confirm-modal__mark"><svg aria-hidden="true"><use href="#i-paw"/></svg></div>
+    <h2 id="confirmTitle">Thank you!</h2>
+    <p id="confirmText">We've got your message. Our team will be in touch shortly.</p>
+    <button class="btn btn--primary" type="button" data-close>Got it</button>
+  </dialog>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
