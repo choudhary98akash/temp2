@@ -468,8 +468,10 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .faq__item:first-child { border-top: 1px solid var(--line); }
 .faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.06rem; }
 .faq__item summary::-webkit-details-marker { display: none; }
-.faq__item summary span { flex: 0 0 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--mint-soft); color: var(--green); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.3rem; font-weight: 400; transition: transform .3s, background .3s, color .3s; }
-.faq__item[open] summary span { transform: rotate(45deg); background: var(--forest); color: white; }
+.faq__item summary span { flex: 0 0 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--mint-soft); color: var(--green); transition: background .3s, color .3s; }
+.faq__item summary span::before { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .3s var(--ease); }
+.faq__item[open] summary span { background: var(--forest); color: white; }
+.faq__item[open] summary span::before { transform: rotate(225deg) translate(-2px, -2px); }
 .faq__item p { color: var(--muted); font-size: .9rem; padding-right: 50px; margin-bottom: 20px; }
 @media (max-width: 900px) { .faq__grid { grid-template-columns: 1fr; } .faq__paw { display: none; } }
 
