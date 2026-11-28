@@ -73,35 +73,13 @@
     navToggle.setAttribute('aria-expanded', String(open));
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
-  const navItems = $$('.nav__item');
-  function closeMenus(except) {
-    navItems.forEach((item) => {
-      if (item === except) return;
-      item.classList.remove('is-open');
-      item.querySelector('.nav__more-btn')?.setAttribute('aria-expanded', 'false');
-    });
-  }
-  navItems.forEach((item) => {
-    const button = item.querySelector('.nav__more-btn');
-    button?.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const open = !item.classList.contains('is-open');
-      closeMenus(item);
-      item.classList.toggle('is-open', open);
-      button.setAttribute('aria-expanded', String(open));
-    });
-  });
-  $$('#primaryNav a').forEach((link) => link.addEventListener('click', () => {
-    closeNav();
-    closeMenus();
-  }));
+  $$('#primaryNav a').forEach((link) => link.addEventListener('click', closeNav));
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') { closeNav(); closeMenus(); }
+    if (event.key === 'Escape') closeNav();
   });
   document.addEventListener('click', (event) => {
     if (nav?.classList.contains('is-open') && !nav.contains(event.target) && !navToggle?.contains(event.target)) closeNav();
-    if (!navItems.some((item) => item.contains(event.target))) closeMenus();
   });
 
   function onScroll() {
